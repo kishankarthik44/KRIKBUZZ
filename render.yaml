@@ -1,0 +1,48 @@
+# Render Infrastructure-as-Code Blueprint for persistent single-service deployment.
+# IMPORTANT: Confirm paid hosting charges (Render Starter Web Service + Managed Postgres)
+# with the account owner before applying this blueprint. Never commit real credentials.
+databases:
+  - name: krikbuzz-live-db
+    plan: basic-256mb
+    databaseName: krikbuzz_live
+    user: krikbuzz
+
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    # Explicitly include devDependencies during build even when NODE_ENV=production is set
+    buildCommand: npm ci --include=dev && ./node_modules/.bin/prisma generate && npm run build
+    startCommand: ./node_modules/.bin/prisma migrate deploy && npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: krikbuzz-live-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: BALL_INTERVAL_MS
+        value: "2500"
+      - key: AI_PROVIDER
+        value: auto
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: AI_COMMENTARY_CACHE_ENABLED
+        value: "true"
+      - key: AI_COMMENTARY_QUEUE_MAX
+        value: "50"
+      - key: AI_COMMENTARY_BATCH_SIZE
+        value: "3"
+      - key: AUTH_RATE_LIMIT_MAX
+        value: "25"
+      - key: ASK_RATE_LIMIT_MAX
+        value: "15"

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1528" />
+      <stop offset="100%" stop-color="#060c18" />
+    </linearGradient>
+    <linearGradient id="em" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#10b981" stroke-opacity="0.28" stroke-width="8" />
+  <!-- Broadcast Signal Arcs -->
+  <path d="M138 152 A168 168 0 0 0 138 360" fill="none" stroke="#34d399" stroke-width="22" stroke-linecap="round" opacity="0.45" />
+  <path d="M374 152 A168 168 0 0 1 374 360" fill="none" stroke="#34d399" stroke-width="22" stroke-linecap="round" opacity="0.45" />
+  <path d="M180 188 A110 110 0 0 0 180 324" fill="none" stroke="#34d399" stroke-width="22" stroke-linecap="round" opacity="0.8" />
+  <path d="M332 188 A110 110 0 0 1 332 324" fill="none" stroke="#34d399" stroke-width="22" stroke-linecap="round" opacity="0.8" />
+  <!-- Cricket Ball Emblem -->
+  <circle cx="256" cy="256" r="76" fill="url(#em)" />
+  <path d="M214 196 Q256 256 214 316" fill="none" stroke="#061221" stroke-width="11" stroke-dasharray="14 10" stroke-linecap="round" />
+  <path d="M298 196 Q256 256 298 316" fill="none" stroke="#061221" stroke-width="11" stroke-dasharray="14 10" stroke-linecap="round" />
+  <circle cx="256" cy="256" r="14" fill="#061221" />
+</svg>

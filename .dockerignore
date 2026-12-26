@@ -1,0 +1,12 @@
+node_modules
+dist
+.pgdata
+.pgdata-test
+.env
+.env.*
+!.env.example
+.git
+coverage
+*.log
+tests
+docs
